@@ -6,7 +6,7 @@ class ClienteSerializer(serializers.ModelSerializer):
         model = Cliente
         fields = ('id','nombres','apellidos','telefono','pais','estado','direccion') 
 
-class MenbresiaSerializer(serializers.ModelSerializer):
+class MembresiaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Membresia
         fields = ('id','nombre','departamento','descripcion')

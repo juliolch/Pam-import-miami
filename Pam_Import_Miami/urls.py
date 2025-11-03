@@ -16,11 +16,24 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from compra.views import Marcalist,MarcaDetail
+from compra.views import Marcalist,MarcaDetail,TiendaList,TiendaDetail,PeriodoList,PeriodoDetail,CompraList,CompraDetail,DetalleList,DetalleDetail
+from modelo_IA.views import ChatbotView,ConversationHistoryView,ConversationDetailView
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('marcas/',Marcalist.as_view(),name="marca_list"),
     path('marcas/<int:pk>/',MarcaDetail.as_view(),name='marca_detail'),
-
+    path('tienda/',TiendaList.as_view(),name="marca_list"),
+    path('tienda/<int:pk>/',TiendaDetail.as_view(),name='marca_detail'),
+    path('periodo/',PeriodoList.as_view(),name="marca_list"),
+    path('periodo/<int:pk>/',PeriodoDetail.as_view(),name='marca_detail'),
+    path('compra/',CompraList.as_view(),name="marca_list"),
+    path('compra/<int:pk>/',CompraList.as_view(),name='marca_detail'),
+    path('detalle/',DetalleList.as_view(),name="marca_list"),
+    path('detalle/<int:pk>/',DetalleDetail.as_view(),name='marca_detail'),
+    path('api/generate/',ChatbotView.as_view(), name='chatbot'),
+    path('conversations/',ConversationHistoryView.as_view(), name='conversation-history'),
+    path('conversations/<int:pk>/',ConversationDetailView.as_view(), name='conversation-detail')
 ]

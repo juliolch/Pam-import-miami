@@ -3,8 +3,44 @@ from rest_framework.response import Response
 from rest_framework import status
 from .serializer import MarcaSerializer,TiendaSerializer,PeriodoSerializer,CompraSerializer,DetalleSerializer
 from .models import Marca,Tienda,Periodo,Compra,Detalle_compra
+from rest_framework.pagination import PageNumberPagination
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework.permissions import IsAuthenticated
 
-"""CRUD PERIODO"""
+"""CRUD Periodo"""    
+class PeriodoDetail(APIView):
+    permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    def get_object(self, pk):
+        try:
+            return Periodo.objects.get(pk=pk)
+        except Periodo.DoesNotExist:
+            return None
+        
+    def get(self,request,pk):
+        Periodo = self.get_object(pk)
+        if Periodo is None:
+            return Response({"error":"Periodo no encontrado"},status=status.HTTP_404_BAD_REQUEST)
+        serializer = PeriodoSerializer(Periodo)
+        return Response(serializer.data)
+    
+    def put(self,request,pk):
+        Periodo = self.get_object(pk)
+        if Periodo in None:
+            return Response({"error":"Periodo no encontrado"},status=status.HTTP_404_NOT_FOUND)
+        serializer = PeriodoSerializer(Periodo,data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+    
+    def detele(self,request,pk):
+        Periodo = self.get_object(pk)
+        if Periodo is None:
+            return Response({"error":"Periodo no encontrado"},status=status.HTTP_404_NOT_FOUND)
+        Periodo.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+       
 class PeriodoList(APIView):
     def get(self,request):
         Periodo = Periodo.objects.all()
@@ -15,55 +51,101 @@ class PeriodoList(APIView):
         serializer = PeriodoSerializer(data = request.data)
         if serializer.is_valid():
             serializer.save()
-            return Response(status=status.HTTP_201_CREATED)
-        
-class PeriodoDetail(APIView):
-    def get_object(self, pk):
-        try:
-            return Periodo.objects.get(pk=pk)
-        except Periodo.DoesNotExist:
-            return None 
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.data, status=status.HTTP_400_BAD_REQUEST)
 
-    def get(self,request,pk):
-        Periodo = self.get_object(pk)
-        if Periodo is None:
-            return Response({"error":"No encontrado"}, status=status.HTTP_404_NOT_FOUND)
-        serializer = PeriodoSerializer(Periodo)
-        return Response(serializer.data)
-
-        
+"""CRUD Compra"""    
 class CompraDetail(APIView):
     def get_object(self, pk):
         try:
             return Compra.objects.get(pk=pk)
         except Compra.DoesNotExist:
-            return None 
-
+            return None
+        
     def get(self,request,pk):
         Compra = self.get_object(pk)
         if Compra is None:
-            return Response({"error":"No encontrado"}, status=status.HTTP_404_NOT_FOUND)
+            return Response({"error":"Compra no encontrada"},status=status.HTTP_404_BAD_REQUEST)
         serializer = CompraSerializer(Compra)
         return Response(serializer.data)
+    
+    def put(self,request,pk):
+        Compra = self.get_object(pk)
+        if Compra in None:
+            return Response({"error":"Compra no encontra"},status=status.HTTP_404_NOT_FOUND)
+        serializer = CompraSerializer(Compra,data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+    
+    def detele(self,request,pk):
+        Compra = self.get_object(pk)
+        if Compra is None:
+            return Response({"error":"Compra no encontrada"},status=status.HTTP_404_NOT_FOUND)
+        Compra.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+       
+class CompraList(APIView):
+    def get(self,request):
+        Compra = Compra.objects.all()
+        serializer = CompraSerializer(Compra,many=True)
+        return Response(serializer.data)
+    
+    def post(self,request):
+        serializer = CompraSerializer(data = request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.data, status=status.HTTP_400_BAD_REQUEST)
 
+"""CRUD Detalle"""    
 class DetalleDetail(APIView):
     def get_object(self, pk):
         try:
             return Detalle_compra.objects.get(pk=pk)
         except Detalle_compra.DoesNotExist:
-            return None 
-
+            return None
+        
     def get(self,request,pk):
-        Detail = self.get_object(pk)
-        if Detail is None:
-            return Response({"error":"No encontrado"}, status=status.HTTP_404_NOT_FOUND)
-        serializer = DetalleSerializer(Detail)
+        Detalle = self.get_object(pk)
+        if Detalle is None:
+            return Response({"error":"Detalle no encontrado"},status=status.HTTP_404_BAD_REQUEST)
+        serializer = DetalleSerializer(Tienda)
         return Response(serializer.data)
-
     
+    def put(self,request,pk):
+        Detalle = self.get_object(pk)
+        if Detalle in None:
+            return Response({"error":"Detalle no encontro"},status=status.HTTP_404_NOT_FOUND)
+        serializer = DetalleSerializer(Tienda,data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+    
+    def detele(self,request,pk):
+        Detalle = self.get_object(pk)
+        if Detalle is None:
+            return Response({"error":"Detalle no encontrado"},status=status.HTTP_404_NOT_FOUND)
+        Detalle.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+       
+class DetalleList(APIView):
+    def get(self,request):
+        Detalle = Detalle_compra.objects.all()
+        serializer = TiendaSerializer(Detalle,many=True)
+        return Response(serializer.data)
+    
+    def post(self,request):
+        serializer = DetalleSerializer(data = request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.data, status=status.HTTP_400_BAD_REQUEST)    
 
 """CRUD TIENDA"""    
-class TiendaDatail(APIView):
+class TiendaDetail(APIView):
     def get_object(self, pk):
         try:
             return Tienda.objects.get(pk=pk)
