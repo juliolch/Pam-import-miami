@@ -33,7 +33,7 @@ urlpatterns = [
     path('compra/<int:pk>/',CompraList.as_view(),name='marca_detail'),
     path('detalle/',DetalleList.as_view(),name="marca_list"),
     path('detalle/<int:pk>/',DetalleDetail.as_view(),name='marca_detail'),
-    path('api/generate/',ChatbotView.as_view(), name='chatbot'),
+    path('chat/',ChatbotView.as_view(), name='chatbot'),
     path('conversations/',ConversationHistoryView.as_view(), name='conversation-history'),
     path('conversations/<int:pk>/',ConversationDetailView.as_view(), name='conversation-detail')
 ]

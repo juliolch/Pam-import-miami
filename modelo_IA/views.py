@@ -43,7 +43,7 @@ class ChatbotView(APIView):
             response = requests.post(
                 'http://localhost:11434/api/generate',
                 json=ollama_payload,
-                timeout=120  # 60 segundos de timeout
+                timeout=6000  # 60 segundos de timeout
             )
             response.raise_for_status()
             ollama_data = response.json()
